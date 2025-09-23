@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router'
 
 export default function Navegacion() {
     return (
@@ -15,7 +16,7 @@ export default function Navegacion() {
                                 <a class="nav-link active" aria-current="page" href="/">Inicio</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="/agregar">Agregar Empleado</a>
+                                <Link class="nav-link" to="/agregar">Agregar Empleado</Link>
                             </li>
                             
                         </ul>
