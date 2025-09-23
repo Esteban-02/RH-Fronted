@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { NumericFormat } from 'react-number-format';
+import { Link } from 'react-router';
 
 export default function ListadoEmpleados() {
 
@@ -54,6 +55,11 @@ export default function ListadoEmpleados() {
                                     decimalScale={2}
                                     fixedDecimalScale/>
                                     </td>
+                                <td className='text-center'>
+                                    <div>
+                                        <Link to={`/editar/${empleado.id}`} className='btn btn-warning me-3 btn-sm'>Editar</Link>
+                                    </div>
+                                </td>
                             </tr>
                         ))
                     }
