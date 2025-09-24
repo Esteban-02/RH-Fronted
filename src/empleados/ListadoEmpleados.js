@@ -22,6 +22,11 @@ export default function ListadoEmpleados() {
 
     }
 
+    const eliminarEmpleado = async (id) => {
+        await axios.delete(`${urlBase}/${id}`);
+        cargarEmpleados();
+    }
+
 
     return (
 
@@ -38,6 +43,7 @@ export default function ListadoEmpleados() {
                         <th scope="col">Nombre</th>
                         <th scope="col">Departamento</th>
                         <th scope="col">Sueldo</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -57,7 +63,9 @@ export default function ListadoEmpleados() {
                                     </td>
                                 <td className='text-center'>
                                     <div>
-                                        <Link to={`/editar/${empleado.id}`} className='btn btn-warning me-3 btn-sm'>Editar</Link>
+                                        <Link to={`/editar/${empleado.idEmpleado}`} className='btn btn-warning me-3 btn-sm'>Editar</Link>
+                                        <button onClick={() => eliminarEmpleado(empleado.idEmpleado)} 
+                                        className='btn btn-danger btn-sm'>Eliminar </button>
                                     </div>
                                 </td>
                             </tr>

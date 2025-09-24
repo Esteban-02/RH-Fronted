@@ -22,10 +22,10 @@ export default function EditarEmpleado() {
     //Cada propiedad se asignana al objeto de empleado que esta definido
     const {nombre, departamento, sueldo} = empleado
 
-
+    //procesa la informacion cuando se carga el componenete
     useEffect(() => {
         cargarEmpleado();
-    })
+    },[])
 
     const cargarEmpleado = async () => {
         const resultado = await axios.get(`${urlBase}/${id}`)
@@ -40,8 +40,7 @@ export default function EditarEmpleado() {
 
     const onSubmit = async (e) => {
         e.preventDefault(); // Se evita que los parametros se pongan en el URL y sean parte del envio del formulario
-        const urlBase = "http://localhost:8081/rh-app/empleados";
-        await axios.post(urlBase, empleado);
+        await axios.put(`${urlBase}/${id}`, empleado);
         //Redirigimos a la pagina de inicio
         navegacion('/');
     }
